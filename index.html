@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      background: #f5f7fa;
+      color: #333
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    /* ===== SHARED NAVBAR ===== */
+    .top-navbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 10px 0
+    }
+
+    .top-navbar .inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      background: #2563eb;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-decoration: none
+    }
+
+    .brand-logo i {
+      font-size: 14px
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 500px;
+      display: flex;
+      border: 1.5px solid #d9d9d9;
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 12px;
+      font-size: 13px
+    }
+
+    .search-bar select {
+      border: none;
+      border-left: 1px solid #d9d9d9;
+      padding: 0 10px;
+      background: #f5f7fa;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer
+    }
+
+    .search-bar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .search-bar button:hover {
+      background: #1d4ed8
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 18px;
+      margin-left: auto;
+      align-items: center
+    }
+
+    .nav-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      color: #555;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .nav-icon-item i {
+      font-size: 18px;
+      color: #444
+    }
+
+    .nav-icon-item:hover,
+    .nav-icon-item:hover i {
+      color: #2563eb
+    }
+
+    .secondary-navbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8
+    }
+
+    .secondary-navbar .inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .sec-nav-left {
+      display: flex;
+      align-items: center
+    }
+
+    .all-cat-btn {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #222;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .all-cat-btn:hover {
+      color: #2563eb
+    }
+
+    .sec-nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      color: #333;
+      padding: 12px 12px;
+      display: inline-block
+    }
+
+    .sec-nav-link:hover {
+      color: #2563eb
+    }
+
+    .sec-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555
+    }
+
+    .sec-nav-right a {
+      text-decoration: none;
+      color: #555;
+      font-size: 13px
+    }
+
+    .sec-nav-right a:hover {
+      color: #2563eb
+    }
+
+    .ship-flag {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px
+    }
+
+    /* ===== SHARED NEWSLETTER ===== */
+    .newsletter-section {
+      background: #f0f2f5;
+      padding: 30px 0;
+      text-align: center;
+      border-top: 1px solid #e0e0e0
+    }
+
+    .newsletter-section h5 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    .newsletter-section p {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 16px
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      max-width: 380px;
+      margin: 0 auto
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: 1px solid #ddd;
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+      border-right: none;
+      border-radius: 4px 0 0 4px
+    }
+
+    .newsletter-form button {
+      background: #2563eb;
+      border: none;
+      color: #fff;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer
+    }
+
+    .newsletter-form button:hover {
+      background: #1d4ed8
+    }
+
+    /* ===== SHARED FOOTER ===== */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid #e8e8e8;
+      padding: 36px 0 0
+    }
+
+    .site-footer .inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    .footer-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      background: #2563eb;
+      padding: 6px 12px;
+      border-radius: 6px;
+      width: fit-content;
+      text-decoration: none
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: #888;
+      max-width: 190px;
+      margin: 10px 0 14px;
+      line-height: 1.6
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 8px
+    }
+
+    .social-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 13px;
+      text-decoration: none
+    }
+
+    .social-icon:hover {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb
+    }
+
+    .footer-col-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 14px
+    }
+
+    .footer-link {
+      display: block;
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      margin-bottom: 7px
+    }
+
+    .footer-link:hover {
+      color: #2563eb
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid #eee;
+      margin-top: 28px;
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .footer-bottom-bar span {
+      font-size: 12px;
+      color: #aaa
+    }
+
+    .footer-lang {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer
+    }
+
+    .app-badge-img {
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 8px
+    }
+
+    /* ===== HOME PAGE STYLES ===== */
+    .main-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px
+    }
+
+    .hero-section {
+      display: grid;
+      grid-template-columns: 165px 1fr 185px;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .sidebar-nav {
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      overflow: hidden
+    }
+
+    .sidebar-nav-item {
+      padding: 9px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+      display: block;
+      text-decoration: none
+    }
+
+    .sidebar-nav-item:first-child {
+      background: #e8f4ff;
+      color: #1677ff;
+      font-weight: 500
+    }
+
+    .sidebar-nav-item:last-child {
+      border-bottom: none
+    }
+
+    .sidebar-nav-item:hover {
+      background: #f5f5f5;
+      color: #2563eb
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #c8f0e8 0%, #b8e8e0 40%, #a0d8d0 100%);
+      border-radius: 4px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .hero-banner h3 {
+      font-size: 13px;
+      color: #2a6b5a;
+      font-weight: 400;
+      margin-bottom: 4px
+    }
+
+    .hero-banner h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a4a3a;
+      margin-bottom: 16px
+    }
+
+    .hero-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 7px 18px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-block;
+      width: fit-content
+    }
+
+    .hero-btn:hover {
+      background: #f0f0f0
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .user-card {
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      padding: 12px;
+      font-size: 13px
+    }
+
+    .join-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%
+    }
+
+    .join-btn:hover {
+      background: #1d4ed8
+    }
+
+    .promo-card {
+      background: #ff8c00;
+      color: #fff;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 12px
+    }
+
+    .promo-card strong {
+      font-size: 13px;
+      display: block;
+      margin-bottom: 2px
+    }
+
+    .inquiry-card {
+      background: #2563eb;
+      color: #fff;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 12px
+    }
+
+    .section-box {
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      padding: 14px 16px;
+      margin-bottom: 14px
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: #999
+    }
+
+    .countdown {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-left: auto
+    }
+
+    .count-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .count-box {
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 3px;
+      padding: 4px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 28px;
+      text-align: center;
+      font-family: monospace
+    }
+
+    .count-label {
+      font-size: 10px;
+      color: #999;
+      text-align: center;
+      display: block
+    }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px
+    }
+
+    .deal-item {
+      text-align: center;
+      cursor: pointer
+    }
+
+    .deal-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #f9f9f9;
+      border-radius: 4px;
+      padding: 8px;
+      margin-bottom: 6px;
+      border: 1px solid #f0f0f0
+    }
+
+    .deal-name {
+      font-size: 12px;
+      color: #333;
+      margin-bottom: 4px
+    }
+
+    .deal-badge {
+      background: #ff4d4f;
+      color: #fff;
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block
+    }
+
+    .home-section {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .home-promo {
+      background: #f5f5e8;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .home-promo h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px
+    }
+
+    .home-promo img {
+      width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      margin-top: 8px
+    }
+
+    .source-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-block;
+      width: fit-content
+    }
+
+    .source-btn:hover {
+      background: #f0f0f0
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px
+    }
+
+    .product-mini-card {
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block
+    }
+
+    .product-mini-card:hover {
+      border-color: #2563eb
+    }
+
+    .product-mini-card img {
+      width: 100%;
+      height: 70px;
+      object-fit: contain;
+      margin-bottom: 6px
+    }
+
+    .prod-name {
+      font-size: 12px;
+      color: #333;
+      margin-bottom: 2px;
+      text-align: left
+    }
+
+    .prod-from {
+      font-size: 11px;
+      color: #999;
+      text-align: left
+    }
+
+    .prod-price {
+      font-size: 12px;
+      color: #333;
+      font-weight: 500;
+      text-align: left
+    }
+
+    .elec-section {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .elec-promo {
+      background: #fff9f0;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .elec-promo img {
+      width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      margin-top: 8px
+    }
+
+    .elec-grid {
+      grid-template-columns: repeat(3, 1fr) !important
+    }
+
+    .inquiry-banner {
+      background: linear-gradient(135deg, #1677ff, #2563eb, #60a5fa);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: center
+    }
+
+    .inq-text h2 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .inq-text p {
+      color: #d0e8ff;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .inq-form {
+      background: #fff;
+      border-radius: 6px;
+      padding: 16px
+    }
+
+    .inq-form input,
+    .inq-form select,
+    .inq-form textarea {
+      width: 100%;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      outline: none;
+      font-family: inherit
+    }
+
+    .inq-form textarea {
+      height: 60px;
+      resize: none
+    }
+
+    .inq-row {
+      display: flex;
+      gap: 6px
+    }
+
+    .inq-row input,
+    .inq-row select {
+      margin-bottom: 0
+    }
+
+    .send-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%
+    }
+
+    .send-btn:hover {
+      background: #1d4ed8
+    }
+
+    .rec-section {
+      margin-bottom: 14px
+    }
+
+    .rec-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px
+    }
+
+    .rec-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 4px;
+      padding: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block
+    }
+
+    .rec-card:hover {
+      border-color: #2563eb
+    }
+
+    .rec-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      background: #f9f9f9;
+      border-radius: 3px
+    }
+
+    .rec-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 3px
+    }
+
+    .rec-name {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.3
+    }
+
+    .services-section {
+      margin-bottom: 14px
+    }
+
+    .services-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px
+    }
+
+    .service-card {
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      min-height: 110px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end
+    }
+
+    .service-icon-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, .85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #555
+    }
+
+    .service-label {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .suppliers-section {
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      padding: 16px;
+      margin-bottom: 14px
+    }
+
+    .sup-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    .sup-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px
+    }
+
+    .sup-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px
+    }
+
+    .sup-flag {
+      font-size: 18px
+    }
+
+    .sup-name {
+      color: #333;
+      font-weight: 500
+    }
+
+    .sup-url {
+      color: #2563eb;
+      font-size: 11px
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== TOP NAVBAR ===== -->
+  <nav class="top-navbar">
+    <div class="inner">
+      <a class="brand-logo" href="index.html"><i class="fa-solid fa-bag-shopping"></i> Brand</a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search">
+        <select>
+          <option>All category</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Home & Garden</option>
+        </select>
+        <button>Search</button>
+      </div>
+      <div class="nav-icons">
+        <a href="#" class="nav-icon-item"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+        <a href="#" class="nav-icon-item"><i class="fa-regular fa-message"></i><span>Message</span></a>
+        <a href="#" class="nav-icon-item"><i class="fa-regular fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="cart.html" class="nav-icon-item"><i class="fa-solid fa-cart-shopping"></i><span>My cart</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SECONDARY NAVBAR ===== -->
+  <nav class="secondary-navbar">
+    <div class="inner">
+      <div class="sec-nav-left">
+        <button class="all-cat-btn"><i class="fa-solid fa-bars"></i> All category</button>
+        <a href="#" class="sec-nav-link">Hot offers</a>
+        <a href="#" class="sec-nav-link">Gift boxes</a>
+        <a href="#" class="sec-nav-link">Projects</a>
+        <a href="#" class="sec-nav-link">Menu item</a>
+        <a href="#" class="sec-nav-link">Help <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></a>
+      </div>
+      <div class="sec-nav-right">
+        <a href="#">English, USD <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></a>
+        <span>Ship to</span>
+        <img src="https://flagcdn.com/w40/de.png" alt="DE" class="ship-flag">
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;color:#888"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-wrap">
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <!-- Sidebar Categories -->
+      <div class="sidebar-nav">
+        <a href="product-listing.html" class="sidebar-nav-item">Automobiles</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Clothes and wear</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Home interiors</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Computer and tech</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Tools, equipments</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Sports and outdoor</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Animal and pets</a>
+        <a href="product-listing.html" class="sidebar-nav-item">Machinery tools</a>
+        <a href="product-listing.html" class="sidebar-nav-item">More category</a>
+      </div>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <h3>Latest trending</h3>
+        <h2>Electronic items</h2>
+        <a href="product-listing.html" class="hero-btn">Learn more</a>
+        <svg style="position:absolute;right:24px;bottom:0;height:205px;width:auto;opacity:.95" viewBox="0 0 200 220"
+          fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M100 20C60 20 28 52 28 92v20c0 4 2 8 6 10l16 8c4 2 8 0 10-4V92c0-22 18-40 40-40s40 18 40 40v34c2 4 6 6 10 4l16-8c4-2 6-6 6-10V92c0-40-32-72-72-72z"
+            fill="#2a2a2a" />
+          <rect x="22" y="110" width="22" height="36" rx="8" fill="#1a1a1a" />
+          <rect x="156" y="110" width="22" height="36" rx="8" fill="#1a1a1a" />
+          <rect x="25" y="114" width="16" height="28" rx="5" fill="#444" />
+          <rect x="159" y="114" width="16" height="28" rx="5" fill="#444" />
+          <rect x="50" y="170" width="120" height="2" rx="1" fill="#888" />
+          <rect x="40" y="172" width="140" height="6" rx="2" fill="#666" />
+          <rect x="55" y="145" width="110" height="28" rx="3" fill="#333" />
+          <rect x="58" y="148" width="104" height="22" rx="2" fill="#555" />
+        </svg>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <div class="user-card">
+          <p style="font-size:12px;color:#666;margin-bottom:2px">Hi, user</p>
+          <p style="font-size:12px;color:#666;margin-bottom:8px">let's get started</p>
+          <button class="join-btn">Join now</button>
+          <div style="display:flex;justify-content:center;margin-top:8px">
+            <div
+              style="width:32px;height:32px;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600">
+              H</div>
+          </div>
+        </div>
+        <div class="promo-card"><strong>Get US $10 off</strong>with a new supplier</div>
+        <div class="inquiry-card">Send quotes with supplier preferences</div>
+      </div>
+    </div>
+
+    <!-- DEALS AND OFFERS -->
+    <div class="section-box">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Deals and offers</div>
+          <div class="section-sub">Hygienic equipments</div>
+        </div>
+        <div class="countdown">
+          <div class="count-item">
+            <div class="count-box" id="days">04</div><span class="count-label">Days</span>
+          </div>
+          <div class="count-item">
+            <div class="count-box" id="hours">13</div><span class="count-label">Hour</span>
+          </div>
+          <div class="count-item">
+            <div class="count-box" id="mins">34</div><span class="count-label">Min</span>
+          </div>
+          <div class="count-item">
+            <div class="count-box" id="secs">56</div><span class="count-label">Sec</span>
+          </div>
+        </div>
+      </div>
+      <div class="deals-grid">
+        <a href="product-listing.html" class="deal-item">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&q=80" alt="Smart Watch">
+          <div class="deal-name">Smart watches</div>
+          <div class="deal-badge">-25%</div>
+        </a>
+        <a href="product-listing.html" class="deal-item">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=150&q=80" alt="Laptop">
+          <div class="deal-name">Laptops</div>
+          <div class="deal-badge">-15%</div>
+        </a>
+        <a href="product-listing.html" class="deal-item">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=150&q=80" alt="GoPro Camera">
+          <div class="deal-name">GoPro cameras</div>
+          <div class="deal-badge">-40%</div>
+        </a>
+        <a href="product-listing.html" class="deal-item">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&q=80" alt="Headphones">
+          <div class="deal-name">Headphones</div>
+          <div class="deal-badge">-25%</div>
+        </a>
+        <a href="product-listing.html" class="deal-item">
+          <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=150&q=80" alt="Canon Camera">
+          <div class="deal-name">Canon cameras</div>
+          <div class="deal-badge">-25%</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- HOME AND OUTDOOR -->
+    <div class="home-section">
+      <div class="home-promo">
+        <div>
+          <h3>Home and<br>outdoor</h3>
+          <a href="product-listing.html" class="source-btn">Source now</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200&q=80" alt="Sofa">
+      </div>
+      <div class="products-grid">
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=100&q=80" alt="Chair">
+          <div class="prod-name">Soft chairs</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 19</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=100&q=80" alt="Sofa">
+          <div class="prod-name">Sofa &amp; chair</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 19</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1484686969355-3e6680a57c01?w=100&q=80" alt="Kitchen">
+          <div class="prod-name">Kitchen dishes</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 19</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=80" alt="Watch">
+          <div class="prod-name">Smart watches</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 15</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=100&q=80" alt="Mixer">
+          <div class="prod-name">Kitchen mixer</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 100</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=100&q=80" alt="Blender">
+          <div class="prod-name">Blenders</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 39</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&q=80" alt="Appliance">
+          <div class="prod-name">Home appliance</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 19</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=100&q=80" alt="Coffee">
+          <div class="prod-name">Coffee maker</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 10</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CONSUMER ELECTRONICS -->
+    <div class="elec-section">
+      <div class="elec-promo">
+        <div>
+          <h3>Consumer<br>electronics<br>and gadgets</h3>
+          <a href="product-listing.html" class="source-btn">Source now</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200&q=80" alt="Electronics">
+      </div>
+      <div class="products-grid elec-grid">
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=80" alt="Watch">
+          <div class="prod-name">Smart watches</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 18</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=100&q=80" alt="Camera">
+          <div class="prod-name">Cameras</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 89</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=80" alt="Headphones">
+          <div class="prod-name">Headphones</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 18</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=100&q=80" alt="Tablet">
+          <div class="prod-name">Tablets</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 90</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=100&q=80" alt="Gaming">
+          <div class="prod-name">Gaming set</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 35</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&q=80" alt="Laptop">
+          <div class="prod-name">Laptops &amp; PC</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 340</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&q=80" alt="Phone">
+          <div class="prod-name">Smartphones</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 19</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1585559700398-1385b3a8aeb6?w=100&q=80" alt="Kettle">
+          <div class="prod-name">Electric kettle</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 240</div>
+        </a>
+        <a href="product-page.html" class="product-mini-card"><img
+            src="https://images.unsplash.com/photo-1593642702909-dec73df255d7?w=100&q=80" alt="Speaker">
+          <div class="prod-name">Speakers</div>
+          <div class="prod-from">From</div>
+          <div class="prod-price">USD 45</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- INQUIRY BANNER -->
+    <div class="inquiry-banner">
+      <div class="inq-text">
+        <h2>An easy way to send<br>requests to all suppliers</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+      </div>
+      <div class="inq-form">
+        <input type="text" placeholder="What item you need?">
+        <textarea placeholder="Type more details"></textarea>
+        <div class="inq-row">
+          <input type="text" placeholder="Quantity" style="flex:1">
+          <select style="flex:0.6">
+            <option>Pcs</option>
+            <option>Kg</option>
+            <option>Box</option>
+          </select>
+        </div>
+        <div style="margin-top:8px"><button class="send-btn">Send inquiry</button></div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDED ITEMS -->
+    <div class="rec-section">
+      <div class="rec-title">Recommended items</div>
+      <div class="rec-grid">
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=200&q=80" alt="T-shirt">
+          <div class="rec-price">$10.30</div>
+          <div class="rec-name">T-shirts with multiple colors, for men</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200&q=80" alt="Jeans">
+          <div class="rec-price">$10.30</div>
+          <div class="rec-name">Jeans shorts for men blue color</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200&q=80" alt="Bag">
+          <div class="rec-price">$12.50</div>
+          <div class="rec-name">Brown winter coat medium size</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80" alt="Wallet">
+          <div class="rec-price">$34.00</div>
+          <div class="rec-name">Jeans bag for travel for men</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="Watch">
+          <div class="rec-price">$99.00</div>
+          <div class="rec-name">Leather wallet</div>
+        </a>
+      </div>
+    </div>
+    <div class="rec-section" style="margin-top:-4px">
+      <div class="rec-grid">
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=200&q=80" alt="Camera">
+          <div class="rec-price">$9.99</div>
+          <div class="rec-name">Canon camera black, 100x zoom</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Headphones">
+          <div class="rec-price">$8.99</div>
+          <div class="rec-name">Headset for gaming with mic.</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="Watch">
+          <div class="rec-price">$10.30</div>
+          <div class="rec-name">Smartwatch silver color modern</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80" alt="Wallet">
+          <div class="rec-price">$10.30</div>
+          <div class="rec-name">Blue wallet for men leather</div>
+        </a>
+        <a href="product-page.html" class="rec-card"><img
+            src="https://images.unsplash.com/photo-1585559700398-1385b3a8aeb6?w=200&q=80" alt="Kettle">
+          <div class="rec-price">$80.95</div>
+          <div class="rec-name">Electric kettle modern design</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- EXTRA SERVICES -->
+    <div class="services-section" style="margin-top:14px">
+      <div class="services-title">Our extra services</div>
+      <div class="services-grid">
+        <div class="service-card" style="background:#8b6914">
+          <div class="service-icon-badge"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="service-label">Source from<br>Industry Hubs</div>
+        </div>
+        <div class="service-card" style="background:#c0534d">
+          <div class="service-icon-badge"><i class="fa-solid fa-sliders"></i></div>
+          <div class="service-label">Customize Your<br>Products</div>
+        </div>
+        <div class="service-card" style="background:#3a6b8a">
+          <div class="service-icon-badge"><i class="fa-solid fa-plane"></i></div>
+          <div class="service-label">Fast, reliable<br>shipping by ocean or air</div>
+        </div>
+        <div class="service-card" style="background:#4a6a8a">
+          <div class="service-icon-badge"><i class="fa-solid fa-globe"></i></div>
+          <div class="service-label">Product monitoring<br>and inspection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPLIERS BY REGION -->
+    <div class="suppliers-section">
+      <div class="sup-title">Suppliers by region</div>
+      <div class="sup-grid">
+        <div class="sup-item"><span class="sup-flag">🇦🇪</span>
+          <div>
+            <div class="sup-name">Arabic Emirates</div>
+            <div class="sup-url">shopname.ae</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇦🇺</span>
+          <div>
+            <div class="sup-name">Australia</div>
+            <div class="sup-url">shopname.com.au</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇺🇸</span>
+          <div>
+            <div class="sup-name">United States</div>
+            <div class="sup-url">shopname.com</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇷🇺</span>
+          <div>
+            <div class="sup-name">Russia</div>
+            <div class="sup-url">shopname.ru</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇮🇹</span>
+          <div>
+            <div class="sup-name">Italy</div>
+            <div class="sup-url">shopname.it</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇩🇰</span>
+          <div>
+            <div class="sup-name">Denmark</div>
+            <div class="sup-url">denmark.com.uk</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇫🇷</span>
+          <div>
+            <div class="sup-name">France</div>
+            <div class="sup-url">shopname.fr</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇩🇪</span>
+          <div>
+            <div class="sup-name">Germany</div>
+            <div class="sup-url">shopname.de</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇨🇳</span>
+          <div>
+            <div class="sup-name">China</div>
+            <div class="sup-url">shopname.cn</div>
+          </div>
+        </div>
+        <div class="sup-item"><span class="sup-flag">🇬🇧</span>
+          <div>
+            <div class="sup-name">Great Britain</div>
+            <div class="sup-url">shopname.co.uk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-wrap -->
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter-section">
+    <h5>Subscribe on our newsletter</h5>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="✉ Email">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="row">
+        <div class="col-lg-3 col-md-4 mb-4">
+          <a href="index.html" class="footer-brand-logo"><i class="fa-solid fa-bag-shopping"></i> Brand</a>
+          <p class="footer-desc">Best information about the company goes here but now lorem ipsum is</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6 mb-4">
+          <div class="footer-col-title">About</div>
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Find store</a>
+          <a href="product-listing.html" class="footer-link">Categories</a>
+          <a href="#" class="footer-link">Blogs</a>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6 mb-4">
+          <div class="footer-col-title">Partnership</div>
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Find store</a>
+          <a href="#" class="footer-link">Categories</a>
+          <a href="#" class="footer-link">Blogs</a>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6 mb-4">
+          <div class="footer-col-title">Information</div>
+          <a href="#" class="footer-link">Help Center</a>
+          <a href="#" class="footer-link">Money Refund</a>
+          <a href="#" class="footer-link">Shipping</a>
+          <a href="#" class="footer-link">Contact us</a>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6 mb-4">
+          <div class="footer-col-title">For users</div>
+          <a href="#" class="footer-link">Login</a>
+          <a href="#" class="footer-link">Register</a>
+          <a href="#" class="footer-link">Settings</a>
+          <a href="#" class="footer-link">My Orders</a>
+        </div>
+        <div class="col-lg-1 col-md-4 mb-4">
+          <div class="footer-col-title">Get app</div>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+              alt="App Store" class="app-badge-img"></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+              alt="Google Play" class="app-badge-img"></a>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2024 Brand. All rights reserved.</span>
+        <div class="footer-lang">
+          <img src="https://flagcdn.com/w20/us.png" alt="US" style="width:18px;border-radius:2px">
+          <span>English</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:10px"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Countdown timer
+    let secs = 56, mins = 34, hours = 13, days = 4;
+    setInterval(() => {
+      secs--;
+      if (secs < 0) { secs = 59; mins--; }
+      if (mins < 0) { mins = 59; hours--; }
+      if (hours < 0) { hours = 23; days--; }
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+
+</html>
